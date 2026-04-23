@@ -1,20 +1,79 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" [class]="'theme-' + timerMode">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="welcome-screen" *ngIf="isWelcome">
+    <div class="welcome-content">
+      <div class="logo-wrapper">
+        <ion-icon name="stopwatch" class="logo-animation"></ion-icon>
+      </div>
+      <h1>POMO<span>FOCUS</span></h1>
+      <p>Siap untuk lebih produktif hari ini?</p>
+      <div class="loading-bar">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+    </div>
   </div>
-</ion-content>
+
+  <div class="main-wrapper" *ngIf="!isWelcome">
+    
+    <div class="stats-header">
+      <div class="stat-box" (click)="changeTarget()">
+        <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+        <span>Selesai</span>
+        <strong>{{ completedSessions }}/{{ dailyTarget }}</strong>
+      </div>
+      <div class="stat-box">
+        <ion-icon name="flame"></ion-icon>
+        <span>Fokus</span>
+        <strong>{{ totalFocusTime }}m</strong>
+      </div>
+    </div>
+
+    <div class="timer-section">
+      <div class="circle-container" [class.running]="isRunning">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" class="bg"></circle>
+          <circle cx="50" cy="50" r="45" class="progress" 
+                  [style.stroke-dashoffset]="283 - (283 * progressCircle)"></circle>
+        </svg>
+        <div class="time-data">
+          <small>{{ timerMode }}</small>
+          <h1>{{ formattedTime }}</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-container">
+      <ion-icon name="bulb-outline" style="color: white; font-size: 1.5rem;"></ion-icon>
+      <p>"{{ currentQuote }}"</p>
+    </div>
+
+    <div class="footer-section">
+      <div class="action-buttons">
+        <ion-button (click)="startTimer()" *ngIf="!isRunning" class="btn-start" expand="block">
+          <ion-icon name="play-sharp" slot="start"></ion-icon>
+          START TIMER
+        </ion-button>
+        
+        <ion-button (click)="pauseTimer()" *ngIf="isRunning" color="light" fill="outline" expand="block">
+          <ion-icon name="pause-sharp" slot="start"></ion-icon>
+          PAUSE
+        </ion-button>
+
+        <ion-button (click)="resetTimer()" fill="clear" class="btn-reset">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          RESET TIMER
+        </ion-button>
+      </div>
+
+      <ion-segment [value]="timerMode" (ionChange)="onModeChange($event)">
+        <ion-segment-button value="fokus">
+          <ion-label>Fokus</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="istirahat">
+          <ion-label>Istirahat</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="deep">
+          <ion-label>Deep</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div> </div> </ion-content>
